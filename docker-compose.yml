@@ -3,7 +3,7 @@ version: '3.5'
 services:
 
   db:
-    image: postgres:10.5
+    image: postgres:14
     container_name: postgres
     ports:
       - '5432:5432'
@@ -26,7 +26,8 @@ services:
       - ./backend:/usr/src/app
     depends_on:
       - "db"
-
+    environment:
+      - DATABASE_URL=postgresql://myuser:mypassword@db:5432/sport_stats
   client:
     container_name: react-app
     build:
@@ -42,4 +43,4 @@ services:
     environment:
       - NODE_ENV=development
       - CHOKIDAR_USEPOLLING=true
-      - HOST_URL=http://192.168.99.100:5000
+      - HOST_URL=http://localhost:5000
